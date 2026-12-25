@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html><head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Todo App</title>
+<style>
+body{background:#111827;color:#fff;font-family:sans-serif;text-align:center}
+input{padding:12px;font-size:18px;width:60%}
+button{padding:12px;background:#22c55e;color:#fff;border:0}
+li{background:#1f2937;margin:8px;padding:12px;list-style:none;text-align:left}
+</style></head><body>
+<h1>My Todo</h1>
+<input id="t" placeholder="Kaam likho">
+<button onclick="add()">Add</button>
+<ul id="list"></ul>
+<script>
+let a=JSON.parse(localStorage.getItem('todo')||'[]');
+function show(){
+let u=document.getElementById('list');u.innerHTML='';
+a.forEach((v,i)=>{
+let li=document.createElement('li');li.textContent=v+' ';
+let b=document.createElement('button');b.textContent='X';
+b.onclick=()=>{a.splice(i,1);save()};
+li.appendChild(b);u.appendChild(li);
+})}
+function save(){localStorage.setItem('todo',JSON.stringify(a));show()}
+function add(){
+let v=document.getElementById('t').value.trim();
+if(v){a.push(v);document.getElementById('t').value='';save()}
+}
+show();
+</script></body></html>
